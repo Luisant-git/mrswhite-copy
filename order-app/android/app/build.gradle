@@ -1,0 +1,38 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 33
+    buildToolsVersion "30.0.3"
+
+    defaultConfig {
+        applicationId "com.mrswhite.orders"
+        minSdkVersion 21
+        targetSdkVersion 35
+        versionCode 7
+        versionName "1.0.6"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("mrswhite-release.jks")
+            storePassword "mrswhite360"
+            keyAlias "mrswhite"
+            keyPassword "mrswhite360"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+}
